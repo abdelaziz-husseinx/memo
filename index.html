@@ -38,37 +38,55 @@ button.b.p{background:var(--amber);color:#1a1100;border-color:var(--amber);font-
 .empty{color:var(--dim);text-align:center;padding:40px 20px}
 #md{position:fixed;inset:0;background:#000d;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9;padding:14px}#md.on{display:flex}
 #md video{max-height:72dvh;max-width:100%;border-radius:8px;background:#000}
+#app{background:linear-gradient(180deg,#3a3733 0,#23211e 40%,#171513 100%);box-shadow:inset 0 1px 0 #5a564f}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px 2px}
+.lens{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#7fa0c4 0,#27405c 22%,#0b141d 55%,#020406 80%);box-shadow:0 0 0 3px #9b978e,0 0 0 6px #3b3935,0 2px 8px #000,inset 0 0 10px #000}
+.brand{display:flex;flex-direction:column;line-height:1.15}.brand b{font:700 15px "Trebuchet MS",sans-serif;letter-spacing:1.5px;color:#d9d3c6;text-shadow:0 1px 0 #000,0 -1px 0 #666}.brand small{font-size:10px;color:#8c8678;letter-spacing:1px}
+.led{margin-left:auto;width:10px;height:10px;border-radius:50%;background:#3a1512;box-shadow:inset 0 1px 2px #000,0 0 0 2px #1a1816}.rec .led{background:#ff3b30;box-shadow:0 0 10px #ff3b30,0 0 0 2px #1a1816}
+.vf{border:6px solid #0b0b0a;border-radius:14px;box-shadow:0 0 0 2px #55514a,0 0 0 4px #1a1816,inset 0 0 22px #000,0 6px 14px #0008}
+.vf:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;background:linear-gradient(115deg,rgba(255,255,255,.10) 0,rgba(255,255,255,0) 28%)}
+.chip{background:linear-gradient(#4a4741,#2c2a26);border:1px solid #14120f;box-shadow:inset 0 1px 0 #6d685f,0 1px 2px #000;color:#d9d3c6;font-size:13px}
+.chip.on{background:linear-gradient(#ffb347,#e07f00);color:#1a1100;box-shadow:inset 0 1px 0 #ffd89a,0 0 8px #ff9d1c66}
+button.b{background:linear-gradient(#4a4741,#2c2a26);box-shadow:inset 0 1px 0 #6d685f,0 1px 2px #000}
+.rb:before{content:"";position:absolute;inset:3px;border-radius:50%;background:linear-gradient(#cfcac0,#6e6a62);box-shadow:0 3px 8px #000,inset 0 2px 2px #fff8}
+.rb svg{z-index:2}.rb i{z-index:1}
+.fl{border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a665e,#2c2a26)}
+#list+.cmp{margin-top:18px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fold{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px}.fold b{font-size:30px}.fold span{font-family:"Courier New",monospace;color:var(--amber)}.fold small{color:var(--dim)}
+#lg{position:fixed;inset:0;z-index:20;background:var(--body);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#lg.on{display:flex}#lg input{width:100%;max-width:300px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--lcd);color:var(--ink);font:inherit;text-align:center}#lgE{color:#ff6b5f;min-height:18px}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000e;border:1px solid var(--amber);padding:8px 14px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:10;text-align:center;max-width:90%}#toast.on{opacity:1}
 </style></head><body>
 <div id="app">
 <section id="camV" class="view on">
+ <div class="top"><i class="lens"></i><div class="brand"><b>CHEF'S REEL</b><small>DIGITAL VIDEO CAMERA</small></div><i class="led"></i></div>
  <div class="vf" id="vf"><canvas id="cv"></canvas>
   <div class="hud" id="hud"><div class="tl"><span id="dot">●</span><span id="st">STBY</span><span>SP</span></div>
-   <div class="tr"><span id="cnt">Today: 0/3 Clips</span><i class="batt"></i></div>
+   <div class="tr"><span id="cnt">Today: 0 clips</span><i class="batt"></i></div>
    <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><span id="tm">0:07</span></div>
   <div class="err" id="err"><b id="et" style="font-size:18px">Camera unavailable</b><span id="em"></span><div id="eh"></div><button class="b p" id="retry">Retry camera</button></div>
  </div>
  <div class="chips" id="fl"><span class="lab">Look</span>
-  <button class="chip on" data-f="digicam">2004 Digicam</button><button class="chip" data-f="handy">90s Handycam</button><button class="chip" data-f="ccd">Crisp CCD</button><button class="chip" data-f="clean">Clean</button></div>
+  <button class="chip on" data-f="clean">Clean</button><button class="chip" data-f="digicam">2004 Digicam</button><button class="chip" data-f="handy">90s Handycam</button><button class="chip" data-f="ccd">Crisp CCD</button><button class="chip" data-f="kodak">Kodak Warm</button><button class="chip" data-f="flash">Flash Snap</button><button class="chip" data-f="night">Night Shot</button><button class="chip" data-f="fade">Faded Y2K</button></div>
  <div class="chips" id="du"><span class="lab">Length</span>
   <button class="chip" data-d="5">5s</button><button class="chip on" data-d="7">7s</button><button class="chip" data-d="8">8s</button></div>
  <div class="ctl"><div class="tog"><button class="b on" id="tS">Date stamp</button><button class="b on" id="tH">Viewfinder</button></div>
   <button class="rb" id="rb" aria-label="Record"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="none" stroke="#4a4237" stroke-width="5"/><circle id="ring" cx="43" cy="43" r="38" fill="none" stroke="#ff4a40" stroke-width="5" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="238.8"/></svg><i></i></button>
   <button class="b fl" id="flip" aria-label="Flip camera">⟲</button></div>
 </section>
-<section id="arcV" class="view"><div id="arc">
+<section id="arcV" class="view"><div id="arc"><div id="hi" style="color:var(--dim);margin-bottom:10px"></div>
+ <div id="list"></div>
  <div class="cmp"><h3>Compile &amp; export reel</h3>
   <div class="row"><input type="date" id="from"><span>to</span><input type="date" id="to"></div>
   <label class="row"><input type="checkbox" id="all" checked> All clips</label>
-  <button class="b p" id="comp">Compile reel</button><div id="cs" style="color:var(--dim);font-size:13px">Keep the screen on while compiling.</div></div>
- <div id="list"></div></div></section>
+  <button class="b p" id="comp">Compile reel</button><div id="cs" style="color:var(--dim);font-size:13px">Keep the screen on while compiling.</div></div></div></section>
 <nav><button id="n1" class="on">Camera</button><button id="n2">Journal</button></nav>
 </div>
+<div id="lg"><h2 id="lgT" style="margin:0"></h2><input id="lgN" placeholder="Your name" maxlength="30" autocomplete="off"><input id="lgP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div id="lgE"></div><button class="b p" id="lgGo">Start</button><button class="b" id="lgF" style="display:none">Forgot PIN?</button></div>
 <div id="md"><video id="mv" controls playsinline></video><div class="row" id="ma"></div></div>
 <div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),MAX=3,W=720,H=1280,pad=n=>String(n).padStart(2,'0');
-const S={facing:'environment',f:'digicam',dur:7,stamp:true,rec:false,glitch:false,busy:false};
+const $=s=>document.querySelector(s),W=720,H=1280,pad=n=>String(n).padStart(2,'0');
+const S={facing:'environment',f:'clean',dur:7,stamp:true,rec:false,glitch:false,busy:false};
 const cv=$('#cv'),cx=cv.getContext('2d');cv.width=W;cv.height=H;
 const vid=document.createElement('video');vid.playsInline=true;vid.muted=true;
 let vStream,aStream,mr,chunks=[],cache=[],t0=0,ready=false;
@@ -79,7 +97,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const dbp=new Promise((res,rej)=>{const r=indexedDB.open('chefsreel',1);r.onupgradeneeded=()=>{r.result.createObjectStore('clips',{keyPath:'id'}).createIndex('dateKey','dateKey')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const tx=async(m,f)=>{const d=await dbp;return new Promise((res,rej)=>{const t=d.transaction('clips',m),q=f(t.objectStore('clips'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})};
 const putClip=c=>tx('readwrite',s=>s.put(c)),allClips=()=>tx('readonly',s=>s.getAll()),delClip=id=>tx('readwrite',s=>s.delete(id));
-async function refreshCount(){const n=(await allClips()).filter(c=>c.dateKey===dKey()).length;$('#cnt').textContent=`Today: ${n}/${MAX} Clips`;$('#rb').disabled=!ready||(n>=MAX&&!S.rec);return n}
+async function refreshCount(){const n=(await allClips()).filter(c=>c.dateKey===dKey()).length;$('#cnt').textContent=`Today: ${n} clip${n===1?'':'s'}`;$('#rb').disabled=!ready;return n}
 /* camera */
 const HELP='<b>Allow the camera in Chrome (Android)</b><ol><li>Tap the lock or tune icon left of the address bar.</li><li>Tap Permissions, then set Camera and Microphone to Allow.</li><li>Return here and tap Retry camera.</li></ol>Still blocked? Check Chrome menu › Settings › Site settings › Camera, and Android Settings › Apps › Chrome › Permissions › Camera.';
 function showErr(title,msg,help,canRetry=true){
@@ -87,11 +105,18 @@ function showErr(title,msg,help,canRetry=true){
  $('#retry').style.display=canRetry?'':'none';$('#err').classList.add('on');$('#st').textContent='NO CAM';$('#rb').disabled=true}
 function gum(c,ms=20000){return new Promise((res,rej)=>{let late=false;const t=setTimeout(()=>{late=true;rej({name:'Timeout'})},ms);
  navigator.mediaDevices.getUserMedia(c).then(st=>{clearTimeout(t);if(late)st.getTracks().forEach(x=>x.stop());else res(st)},e=>{clearTimeout(t);if(!late)rej(e)})})}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),BAD=['NotAllowedError','PermissionDeniedError','SecurityError','Timeout'];
 async function openVideo(){
- if(vStream)vStream.getTracks().forEach(t=>t.stop());
- const tries=[{video:{facingMode:{ideal:S.facing},width:{ideal:1280},height:{ideal:720}},audio:false},{video:{facingMode:S.facing},audio:false},{video:true,audio:false}];
+ if(vStream){vStream.getTracks().forEach(t=>t.stop());vStream=null}
+ vid.srcObject=null;await sleep(350);
+ const f=S.facing,V=v=>({video:v,audio:false});
+ const tries=[V({facingMode:{ideal:f},width:{ideal:1280},height:{ideal:720}}),V({facingMode:f}),V({facingMode:{exact:f}})];
  let err=null;
- for(const c of tries){try{vStream=await gum(c);err=null;break}catch(e){err=e;if(['NotAllowedError','PermissionDeniedError','SecurityError','NotFoundError','DevicesNotFoundError','Timeout'].includes(e.name))break}}
+ for(let r=0;r<2;r++){
+  for(const c of tries){try{vStream=await gum(c);err=null;break}catch(e){err=e;if(BAD.includes(e.name))throw e}}
+  if(!err)break;await sleep(500)}
+ if(err&&!S.busy){try{vStream=await gum(V(true));err=null}catch(e){err=e}}
+ if(err){try{const re=f==='user'?/front|user|selfie/i:/back|rear|environment/i,d=(await navigator.mediaDevices.enumerateDevices()).find(x=>x.kind==='videoinput'&&re.test(x.label));if(d){vStream=await gum(V({deviceId:{exact:d.deviceId}}));err=null}}catch(e){err=e}}
  if(err)throw err;
  vid.srcObject=vStream;await vid.play().catch(()=>{})}
 function describe(e){
@@ -120,13 +145,14 @@ async function initCam(){
 if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'camera'}).then(p=>{p.onchange=()=>{if(p.state==='granted'&&!ready)initCam()}}).catch(()=>{});
 async function flip(){
  if(S.busy||!ready)return;S.busy=true;const prev=S.facing;S.facing=prev==='user'?'environment':'user';S.glitch=true;const t=Date.now();
- try{await openVideo()}catch(e){S.facing=prev;toast('Could not switch camera');try{await openVideo()}catch(_){}}
+ try{await openVideo()}catch(e){S.facing=prev;toast('Could not switch camera ('+(e.name||'error')+')');try{await openVideo()}catch(_){}}
  await new Promise(r=>setTimeout(r,Math.max(0,450-(Date.now()-t))));S.glitch=false;S.busy=false}
 /* drawing */
 const nz=document.createElement('canvas');nz.width=nz.height=128;
 {const c=nz.getContext('2d'),d=c.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}c.putImageData(d,0,0)}
 const npat=cx.createPattern(nz,'repeat');
-const FILT={digicam:'contrast(1.12) saturate(1.15) sepia(.18) brightness(1.04)',handy:'contrast(.88) saturate(1.5) hue-rotate(-8deg) blur(.6px)',ccd:'contrast(1.2) saturate(1.1) hue-rotate(8deg) brightness(1.02)',clean:'none'};
+const FILT={digicam:'contrast(1.12) saturate(1.15) sepia(.18) brightness(1.04)',handy:'contrast(.88) saturate(1.5) hue-rotate(-8deg) blur(.6px)',ccd:'contrast(1.2) saturate(1.1) hue-rotate(8deg) brightness(1.02)',clean:'none',kodak:'contrast(1.18) saturate(1.35) sepia(.1) brightness(1.08)',flash:'brightness(1.2) contrast(1.35) saturate(.9)',night:'grayscale(1) contrast(1.4) brightness(1.15) sepia(1) hue-rotate(65deg) saturate(3)',fade:'contrast(.9) saturate(.7) brightness(1.1)'};
+function grain(a){cx.save();cx.globalAlpha=a;cx.globalCompositeOperation='overlay';cx.translate(Math.random()*128,Math.random()*128);cx.fillStyle=npat;cx.fillRect(-128,-128,W+128,H+128);cx.restore()}
 function vig(a){const g=cx.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.68);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+a+')');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
 function tint(c){cx.fillStyle=c;cx.fillRect(0,0,W,H)}
 function drawCam(){
@@ -139,6 +165,10 @@ function drawCam(){
  if(S.f==='handy'){tint('rgba(120,150,255,.06)');cx.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)cx.fillRect(0,y,W,1.5);
   cx.globalAlpha=.1;cx.globalCompositeOperation='overlay';cx.translate(Math.random()*128,Math.random()*128);cx.fillStyle=npat;cx.fillRect(-128,-128,W+128,H+128)}
  if(S.f==='ccd'){tint('rgba(40,150,255,.10)');vig(.15)}
+ if(S.f==='kodak'){tint('rgba(255,200,80,.10)');vig(.25)}
+ if(S.f==='flash'){const g=cx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,H*.55);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);vig(.5)}
+ if(S.f==='night'){cx.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<H;y+=3)cx.fillRect(0,y,W,1);grain(.22);vig(.45)}
+ if(S.f==='fade'){tint('rgba(150,120,200,.10)');tint('rgba(255,255,255,.06)');vig(.2)}
  cx.restore()}
 function drawGlitch(){
  cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=.5;cx.drawImage(nz,0,0,W,H);cx.globalAlpha=1;
@@ -158,7 +188,7 @@ const pickMime=()=>['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opu
 async function toggleRec(){
  if(S.rec){if((performance.now()-t0)<5000)return toast('Clips run at least 5 seconds');return stopRec()}
  if(!ready||S.busy)return;
- if(await refreshCount()>=MAX)return toast('Daily limit reached: 3 clips');
+ await refreshCount();
  if(!window.MediaRecorder)return toast('This browser cannot record video');
  const cs=cv.captureStream(30);if(aStream)aStream.getAudioTracks().forEach(t=>cs.addTrack(t));
  const m=pickMime();chunks=[];
@@ -176,10 +206,15 @@ async function finish(){
 /* archive */
 const ext=b=>b.type.includes('mp4')?'mp4':'webm';
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+let curDay=null;
+const plural=n=>n+' clip'+(n===1?'':'s');
 async function renderArc(){
  cache=(await allClips()).sort((a,b)=>b.timestamp-a.timestamp);const g={};cache.forEach(c=>(g[c.dateKey]=g[c.dateKey]||[]).push(c));
+ if(curDay&&!g[curDay])curDay=null;
+ if(curDay){const l=g[curDay].slice().reverse();
+  $('#list').innerHTML=`<div class="day"><button class="b" id="back">‹ All folders</button><h4 style="margin-top:10px"><span>${nice(curDay)}</span><span>${plural(l.length)}</span></h4><div class="grid">${l.map(c=>`<button class="th" data-id="${c.id}"><img src="${c.thumb}" alt=""><span>${c.duration}s</span></button>`).join('')}</div></div>`;return}
  const keys=Object.keys(g).sort().reverse();
- $('#list').innerHTML=keys.length?keys.map(k=>`<div class="day"><h4><span>${nice(k)}</span><span>${g[k].length}/3</span></h4><div class="grid">${g[k].map(c=>`<button class="th" data-id="${c.id}"><img src="${c.thumb}" alt=""><span>${c.duration}s</span></button>`).join('')}</div></div>`).join(''):'<div class="empty">No clips yet. Record your first 7 seconds on the Camera tab.</div>'}
+ $('#list').innerHTML=keys.length?`<div class="fgrid">${keys.map(k=>`<button class="fold" data-day="${k}"><b>📁</b><span>${nice(k)}</span><small>${plural(g[k].length)}</small></button>`).join('')}</div>`:'<div class="empty">No clips yet. Record on the Camera tab and each day gets its own folder.</div>'}
 function openClip(id){
  const c=cache.find(x=>x.id===id);if(!c)return;const u=URL.createObjectURL(c.blob),v=$('#mv');v.src=u;v.play().catch(()=>{});
  $('#ma').innerHTML='<button class="b p" id="mdl">Download</button><button class="b" id="mdel">Delete</button><button class="b" id="mx">Close</button>';$('#md').classList.add('on');
@@ -219,10 +254,26 @@ $('#tS').onclick=e=>{S.stamp=!S.stamp;e.target.classList.toggle('on',S.stamp)};
 $('#tH').onclick=e=>{const on=$('#hud').classList.toggle('off');e.target.classList.toggle('on',!on)};
 $('#rb').onclick=toggleRec;$('#flip').onclick=flip;$('#retry').onclick=initCam;$('#comp').onclick=compile;
 $('#all').onchange=e=>{$('#from').disabled=$('#to').disabled=e.target.checked};$('#from').disabled=$('#to').disabled=true;
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.th');if(b)openClip(b.dataset.id)});
+$('#list').addEventListener('click',e=>{const t=e.target.closest('.th'),f=e.target.closest('.fold');if(t)return openClip(t.dataset.id);if(f){curDay=f.dataset.day;renderArc();return}if(e.target.closest('#back')){curDay=null;renderArc()}});
 function tab(n){$('#camV').classList.toggle('on',n===1);$('#arcV').classList.toggle('on',n===2);$('#n1').classList.toggle('on',n===1);$('#n2').classList.toggle('on',n===2);if(n===2)renderArc()}
 $('#n1').onclick=()=>tab(1);$('#n2').onclick=()=>tab(2);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||S.rec)return;if(ready&&vStream&&vStream.getVideoTracks()[0].readyState==='ended')openVideo().catch(()=>{ready=false;initCam()});else if(!ready&&$('#err').classList.contains('on')&&$('#retry').style.display!=='none')initCam()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
-$('#tm').textContent='0:07';loop();initCam();
+const PK='cr_profile',prof=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
+async function sha(t){if(!window.crypto||!crypto.subtle)return t;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('chefsreel:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function boot(){
+ const p=prof(),lg=$('#lg'),e=$('#lgE');
+ const enter=()=>{lg.classList.remove('on');$('#hi').textContent='Hi, '+prof().name;initCam()};
+ if(p&&!p.pin)return enter();
+ lg.classList.add('on');$('#lgT').textContent=p?'Welcome back, '+p.name:'Create your profile';
+ $('#lgN').style.display=p?'none':'';$('#lgF').style.display=p?'':'none';
+ $('#lgP').placeholder=p?'PIN':'PIN, 4 to 6 digits (optional)';$('#lgGo').textContent=p?'Unlock':'Start';
+ $('#lgGo').onclick=async()=>{e.textContent='';const pin=$('#lgP').value.trim();
+  if(p){if(await sha(pin)!==p.pin)return e.textContent='Wrong PIN';return enter()}
+  const name=$('#lgN').value.trim();if(!name)return e.textContent='Enter your name';
+  if(pin&&!/^\d{4,6}$/.test(pin))return e.textContent='PIN must be 4 to 6 digits';
+  try{localStorage.setItem(PK,JSON.stringify({name,pin:pin?await sha(pin):''}))}catch(_){}
+  if(!prof())return e.textContent='Could not save the profile on this browser';enter()};
+ $('#lgF').onclick=()=>{if(confirm('Remove the PIN lock? Your clips stay on this phone.')){const q=prof();q.pin='';localStorage.setItem(PK,JSON.stringify(q));enter()}}}
+$('#tm').textContent='0:07';loop();boot();
 </script></body></html>
