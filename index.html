@@ -103,6 +103,14 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
 .dk .tb,.dk nav button,.dk button.b,.dk .cmp,.dk .set,.dk .idp,.dk #tx .card,.dk .fold span,.dk .av{background:linear-gradient(#4a3320,#33220f);color:var(--ink);border-color:#6a4a2a}
 .dk .tb.on,.dk nav .on,.dk button.b.p,.dk .seg .on{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500}
 .dk .row input[type=date]{background:#33220f}.dk .day h4{color:#ffb347}.dk .seg{background:#33220f}.dk .seg button{color:var(--ink)}.dk .seg .on{color:#2a1500}
+
+#lg{padding:24px}#lg:before,#lg:after{display:none}
+.npl{position:relative;width:100%;max-width:340px;aspect-ratio:640/437;background:url(plate.webp) center/100% 100% no-repeat;margin-top:8px}
+.npl .pin{position:absolute;left:9.3%;top:56.0%;width:81.9%;height:33.3%;display:flex;align-items:center;justify-content:center;text-align:center;font:800 22px "Trebuchet MS",sans-serif;color:#4b2a12}
+#lg .pin input{width:100%;max-width:none;border:0;background:transparent;box-shadow:none;font:800 20px "Trebuchet MS",sans-serif;text-align:center;color:#4b2a12;padding:0}
+#lgGo{width:240px;height:97px;background:url(btn.webp) center/100% 100% no-repeat;border:0;box-shadow:none;padding:0 0 0 64px;font:800 24px "Trebuchet MS",sans-serif;color:#4b2a12;text-shadow:0 1px 0 #ffe9b8}
+.fs{position:absolute;width:78%;pointer-events:none;z-index:0}.fs.t{top:-4px;left:-10%;transform:scaleY(-1) rotate(-6deg)}.fs.b{bottom:-4px;right:-10%;transform:rotate(-4deg)}
+#lg>:not(.fs){position:relative;z-index:1}
 #list+.cmp{margin-top:18px}
 .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fold{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px}.fold b{font-size:30px}.fold span{font-family:"Courier New",monospace;color:var(--amber)}.fold small{color:var(--dim)}
 #lg{position:fixed;inset:0;z-index:20;background:var(--body);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#lg.on{display:flex}#lg input{width:100%;max-width:300px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--lcd);color:var(--ink);font:inherit;text-align:center}#lgE{color:#ff6b5f;min-height:18px}
@@ -110,7 +118,7 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
 </style></head><body>
 <div id="app">
 <section id="camV" class="view on">
- <div class="tbar" id="tb"><button class="tb" id="bLen"><i>🎞</i><span id="lenT">7s</span></button><button class="tb" id="bFl"><i>⚡</i>Flash</button><button class="tb on" id="bFi"><i>🎨</i>Filters</button><button class="tb" id="bTm"><i>⏱</i>Timer</button><button class="tb on" id="tS"><i>📅</i>Date</button><button class="tb on" id="tH"><i>▢</i>Frame</button><button class="tb on" id="bMc"><i>🎙</i>Mic</button></div>
+ <div class="tbar" id="tb"><button class="tb" id="bRa"><i>▭</i><span id="raT">9:16</span></button><button class="tb" id="bLen"><i>🎞</i><span id="lenT">7s</span></button><button class="tb" id="bFl"><i>⚡</i>Flash</button><button class="tb on" id="bFi"><i>🎨</i>Filters</button><button class="tb" id="bTm"><i>⏱</i>Timer</button><button class="tb on" id="tS"><i>📅</i>Date</button><button class="tb on" id="tH"><i>▢</i>Frame</button><button class="tb on" id="bMc"><i>🎙</i>Mic</button></div>
  <div class="vf" id="vf"><canvas id="cv"></canvas>
   <div class="hud" id="hud"><div class="tl"><span id="dot">●</span><span id="st">STBY</span><span>SP</span></div>
    <div class="tr"><span id="cnt">Today: 0 clips</span><i class="batt"></i></div>
@@ -118,7 +126,7 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
   <div id="cd"></div><div class="err" id="err"><b id="et" style="font-size:18px">Camera unavailable</b><span id="em"></span><div id="eh"></div><button class="b p" id="retry">Retry camera</button></div>
  </div>
  <div class="chips" id="fl"><button class="chip fc on" data-f="clean"><i></i>Clean</button><button class="chip fc" data-f="digicam"><i></i>Digicam</button><button class="chip fc" data-f="handy"><i></i>Handycam</button><button class="chip fc" data-f="ccd"><i></i>CCD</button><button class="chip fc" data-f="kodak"><i></i>Kodak</button><button class="chip fc" data-f="flash"><i></i>Flash</button><button class="chip fc" data-f="night"><i></i>Night</button><button class="chip fc" data-f="fade"><i></i>Faded</button></div>
- <div class="mode"><button id="mPh">📷 Photo</button><button id="mVi" class="on">🎥 Video</button></div>
+ <div class="mode"><button id="mPh">📷 Photo</button><button id="mLv">✨ Live</button><button id="mVi" class="on">🎥 Video</button></div>
  <div class="ctl"><button class="b fl" id="flip" aria-label="Flip camera">⟲</button>
   <button class="rb" id="rb" aria-label="Record"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="none" stroke-width="5"/><circle id="ring" cx="43" cy="43" r="38" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="238.8"/></svg><i></i></button><span></span></div>
 </section>
@@ -130,10 +138,10 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
   <button class="b p" id="comp">▶ Compile Reel</button><div id="cs" style="color:var(--dim);font-size:13px">Keep the screen on while compiling.</div></div></div></section>
 <nav><button id="n1" class="on">Camera</button><button id="n2">Journal</button></nav>
 </div>
-<div id="lg"><img src="logo.png" alt="MEMO"><h2 id="lgT" style="margin:0"></h2><div class="leather"><i class="clap"></i><div class="in"><input id="lgN" placeholder="Enter your name…" maxlength="30" autocomplete="off"><input id="lgP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div></div><div id="lgE"></div><button class="b p" id="lgGo">Start</button><button class="b" id="lgF" style="display:none">Forgot PIN?</button></div>
+<div id="lg"><img class="fs t" src="strip.webp" alt=""><img class="fs b" src="strip.webp" alt=""><img src="logo.png" alt="MEMO"><h2 id="lgT" style="margin:0"></h2><div class="npl"><div class="pin"><input id="lgN" placeholder="Enter your name…" maxlength="30" autocomplete="off"></div></div><input id="lgP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div id="lgE"></div><button id="lgGo">Let’s Go</button><button class="b" id="lgF" style="display:none">Forgot PIN?</button></div>
 <div id="pr"><button class="b" id="prBack">← Back</button>
  <div class="av"><img id="avI" alt=""><span id="avP">👤</span><button id="avC" aria-label="Change photo">📷</button></div><input type="file" id="avF" accept="image/*" hidden>
- <div class="leather"><i class="clap"></i><div class="in" id="prN"></div></div>
+ <div class="npl"><div class="pin" id="prN"></div></div>
  <div class="idp"><span id="prId"></span><button id="prSh" aria-label="Share">⤴</button></div>
  <div class="set"><i>🎨</i><div><b>App Theme</b><small>Choose your favorite theme</small></div><div class="seg"><button id="thL" class="on">Light</button><button id="thD">Dark</button></div></div>
  <button class="set" id="prPol"><i>🛡</i><div><b>Policies</b><small>Privacy &amp; Terms</small></div><span>›</span></button>
@@ -142,7 +150,7 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
 <div id="md"><video id="mv" controls playsinline></video><img id="mi" alt="" style="display:none;max-height:72dvh;max-width:100%;border-radius:8px"><div class="row" id="ma"></div></div>
 <div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),W=720,H=1280,pad=n=>String(n).padStart(2,'0');
+const $=s=>document.querySelector(s),W=720;let H=1280;const pad=n=>String(n).padStart(2,'0');
 const S={facing:'environment',f:'clean',dur:7,stamp:true,rec:false,glitch:false,busy:false};
 const cv=$('#cv'),cx=cv.getContext('2d');cv.width=W;cv.height=H;
 const vid=document.createElement('video');vid.playsInline=true;vid.muted=true;
@@ -240,14 +248,14 @@ const ring=$('#ring'),frz=Object.assign(document.createElement('canvas'),{width:
 function loop(){
  cx.fillStyle='#000';cx.fillRect(0,0,W,H);
  if(S.glitch)cx.drawImage(frz,0,0);else if(vid.readyState>=2&&vid.videoWidth){drawCam();if(S.stamp)drawStamp()}
- if(S.rec){const e=(performance.now()-t0)/1000,r=Math.min(1,e/S.dur);ring.style.strokeDashoffset=238.8*(1-r);$('#tm').textContent='0:'+pad(Math.floor(e))+' / 0:'+pad(S.dur)}
+ if(S.rec){const e=(performance.now()-t0)/1000,r=Math.min(1,e/S.lim);ring.style.strokeDashoffset=238.8*(1-r);$('#tm').textContent='0:'+pad(Math.floor(e))+' / 0:'+pad(S.lim)}
  requestAnimationFrame(loop)}
 /* recording */
 const pickMime=()=>['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
-async function snap(){const now=new Date(),blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),th=document.createElement('canvas');th.width=180;th.height=320;th.getContext('2d').drawImage(cv,0,0,180,320);
+async function snap(){const now=new Date(),blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),th=document.createElement('canvas');th.width=180;th.height=Math.round(180*H/W);th.getContext('2d').drawImage(cv,0,0,180,th.height);
  try{await putClip({id:now.getTime()+'-'+Math.random().toString(36).slice(2,6),dateKey:dKey(now),timestamp:now.getTime(),duration:0,kind:'photo',filterUsed:S.f,blob,thumb:th.toDataURL('image/jpeg',.7)});toast('Photo saved')}catch(e){toast('Could not save photo')}refreshCount()}
 async function toggleRec(){
- if(S.rec){if((performance.now()-t0)<5000)return toast('Clips run at least 5 seconds');return stopRec()}
+ if(S.rec){if(S.recLive)return;if((performance.now()-t0)<5000)return toast('Clips run at least 5 seconds');return stopRec()}
  if(!ready||S.busy)return;
  await refreshCount();
  if(!window.MediaRecorder)return toast('This browser cannot record video');
@@ -257,13 +265,15 @@ async function toggleRec(){
  const m=pickMime();chunks=[];
  try{mr=new MediaRecorder(cs,{mimeType:m||undefined,videoBitsPerSecond:4e6})}catch(e){return toast('Recorder failed to start')}
  mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=finish;mr.start(250);
- S.rec=true;t0=performance.now();$('#app').classList.add('rec');$('#st').textContent='REC';S.timer=setTimeout(stopRec,S.dur*1000)}
+ S.recLive=S.mode==='live';S.lim=S.recLive?3:S.dur;
+ if(S.recLive){const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(cv,0,0);S.stc=c}
+ S.rec=true;t0=performance.now();$('#app').classList.add('rec');$('#st').textContent=S.recLive?'LIVE':'REC';S.timer=setTimeout(stopRec,S.lim*1000)}
 function stopRec(){clearTimeout(S.timer);if(mr&&mr.state!=='inactive')mr.stop()}
 async function finish(){
  const dur=Math.round((performance.now()-t0)/100)/10,type=mr.mimeType||'video/webm',blob=new Blob(chunks,{type});
- const th=document.createElement('canvas');th.width=180;th.height=320;th.getContext('2d').drawImage(cv,0,0,180,320);
+ const th=document.createElement('canvas');th.width=180;th.height=Math.round(180*H/W);th.getContext('2d').drawImage(S.recLive&&S.stc?S.stc:cv,0,0,180,th.height);
  const now=new Date();
- try{await putClip({id:now.getTime()+'-'+Math.random().toString(36).slice(2,6),dateKey:dKey(now),timestamp:now.getTime(),duration:dur,filterUsed:S.f,blob,thumb:th.toDataURL('image/jpeg',.7)});toast('Clip saved')}
+ try{await putClip({id:now.getTime()+'-'+Math.random().toString(36).slice(2,6),dateKey:dKey(now),timestamp:now.getTime(),duration:dur,kind:S.recLive?'live':'clip',filterUsed:S.f,blob,thumb:th.toDataURL('image/jpeg',.7)});toast(S.recLive?'Live Photo saved':'Clip saved')}
  catch(e){toast('Could not save clip (storage full?)')}
  S.rec=false;$('#app').classList.remove('rec');$('#st').textContent='STBY';ring.style.strokeDashoffset=238.8;$('#tm').textContent='0:'+pad(S.dur);refreshCount()}
 /* archive */
@@ -275,11 +285,11 @@ async function renderArc(){
  cache=(await allClips()).sort((a,b)=>b.timestamp-a.timestamp);const g={};cache.forEach(c=>(g[c.dateKey]=g[c.dateKey]||[]).push(c));
  if(curDay&&!g[curDay])curDay=null;
  if(curDay){const l=g[curDay].slice().reverse();
-  $('#list').innerHTML=`<div class="day"><button class="b" id="back">‹ All folders</button><h4 style="margin-top:10px"><span>${nice(curDay)}</span><span>${plural(l.length)}</span></h4><div class="grid">${l.map(c=>`<button class="th" data-id="${c.id}"><img src="${c.thumb}" alt=""><span>${c.kind==='photo'?'📷':c.duration+'s'}</span></button>`).join('')}</div></div>`;return}
+  $('#list').innerHTML=`<div class="day"><button class="b" id="back">‹ All folders</button><h4 style="margin-top:10px"><span>${nice(curDay)}</span><span>${plural(l.length)}</span></h4><div class="grid">${l.map(c=>`<button class="th" data-id="${c.id}"><img src="${c.thumb}" alt=""><span>${c.kind==='photo'?'📷':c.kind==='live'?'LIVE':c.duration+'s'}</span></button>`).join('')}</div></div>`;return}
  const keys=Object.keys(g).sort().reverse();
  $('#list').innerHTML=keys.length?`<div class="fgrid">${keys.map(k=>`<button class="fold" data-day="${k}"><div class="fi"><img src="${g[k][0].thumb}" alt=""><div class="fb">🖼</div></div><span>📅 ${nice(k)}</span><small>${plural(g[k].length)}</small></button>`).join('')}</div>`:'<div class="empty">No clips yet. Record on the Camera tab and each day gets its own folder.</div>'}
 function openClip(id){
- const c=cache.find(x=>x.id===id);if(!c)return;const u=URL.createObjectURL(c.blob),v=$('#mv'),ph=c.kind==='photo';$('#mi').style.display=ph?'':'none';v.style.display=ph?'none':'';if(ph)$('#mi').src=u;else{v.src=u;v.play().catch(()=>{})}
+ const c=cache.find(x=>x.id===id);if(!c)return;const u=URL.createObjectURL(c.blob),v=$('#mv'),ph=c.kind==='photo';$('#mi').style.display=ph?'':'none';v.style.display=ph?'none':'';if(ph)$('#mi').src=u;else{v.loop=c.kind==='live';v.src=u;v.play().catch(()=>{})}
  $('#ma').innerHTML='<button class="b p" id="mdl">Download</button><button class="b" id="mdel">Delete</button><button class="b" id="mx">Close</button>';$('#md').classList.add('on');
  const close=()=>{v.pause();v.removeAttribute('src');URL.revokeObjectURL(u);$('#md').classList.remove('on')};
  $('#mx').onclick=close;$('#mdl').onclick=()=>dl(c.blob,`chefsreel-${c.dateKey}-${new Date(c.timestamp).toTimeString().slice(0,8).replace(/:/g,'')}.${ext(c.blob)}`);
@@ -307,13 +317,15 @@ async function compile(){
  }catch(e){toast('Compile hit an error')}
  rec.stop();await done;ac.close();
  const blob=new Blob(out,{type:rec.mimeType||'video/webm'}),u=URL.createObjectURL(blob),v=$('#mv');v.src=u;v.play().catch(()=>{});
- $('#mv').style.display='';$('#mi').style.display='none';$('#ma').innerHTML='<button class="b p" id="mdl">Download reel</button><button class="b" id="mx">Close</button>';$('#md').classList.add('on');
+ $('#mv').loop=false;$('#mv').style.display='';$('#mi').style.display='none';$('#ma').innerHTML='<button class="b p" id="mdl">Download reel</button><button class="b" id="mx">Close</button>';$('#md').classList.add('on');
  $('#mdl').onclick=()=>dl(blob,`chefsreel-${dKey()}.${ext(blob)}`);$('#mx').onclick=()=>{v.pause();$('#md').classList.remove('on')};
  cs.textContent=`Reel ready: ${cl.length} clips.`;btn.disabled=false}
 /* UI wiring */
 const sel=(box,attr,fn)=>$(box).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$(box).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])});
 sel('#fl','f',v=>S.f=v);
 $('#tS').onclick=e=>{S.stamp=!S.stamp;e.currentTarget.classList.toggle('on',S.stamp)};
+const RA=[['9:16',1280],['3:4',960],['1:1',720]];let ri=0;
+$('#bRa').onclick=()=>{if(S.rec||S.busy)return;ri=(ri+1)%3;H=RA[ri][1];cv.height=H;frz.height=H;$('#raT').textContent=RA[ri][0]};
 $('#bLen').onclick=()=>{if(S.rec)return;S.dur=S.dur===5?7:S.dur===7?8:5;$('#lenT').textContent=S.dur+'s';$('#tm').textContent='0:'+pad(S.dur)};
 $('#bFi').onclick=e=>{const h=$('#fl').style.display==='none';$('#fl').style.display=h?'':'none';e.currentTarget.classList.toggle('on',h)};
 $('#bTm').onclick=e=>{S.tmr=!S.tmr;e.currentTarget.classList.toggle('on',S.tmr);toast(S.tmr?'3 second timer on':'Timer off')};
@@ -337,8 +349,8 @@ function boot(){
  const enter=()=>{lg.classList.remove('on');initCam()};
  if(p&&!p.pin)return enter();
  lg.classList.add('on');$('#lgT').textContent=p?'Welcome back, '+p.name:'Make every moment count';
- $('#lgN').style.display=p?'none':'';$('#lgF').style.display=p?'':'none';
- $('#lgP').placeholder=p?'PIN':'PIN, 4 to 6 digits (optional)';$('#lgGo').textContent=p?'Unlock':'🎬 Let’s Go';
+ $('#lgN').value=p?p.name:'';$('#lgN').readOnly=!!p;$('#lgF').style.display=p?'':'none';
+ $('#lgP').placeholder=p?'PIN':'PIN, 4 to 6 digits (optional)';$('#lgGo').textContent=p?'Unlock':'Let’s Go';
  $('#lgGo').onclick=async()=>{e.textContent='';const pin=$('#lgP').value.trim();
   if(p){if(await sha(pin)!==p.pin)return e.textContent='Wrong PIN';return enter()}
   const name=$('#lgN').value.trim();if(!name)return e.textContent='Enter your name';
@@ -358,7 +370,8 @@ $('#thL').onclick=()=>theme(false);$('#thD').onclick=()=>theme(true);try{theme(l
 const txt=(t,b)=>{$('#txT').textContent=t;$('#txB').textContent=b;$('#tx').classList.add('on')};$('#txX').onclick=()=>$('#tx').classList.remove('on');
 $('#prPol').onclick=()=>txt('Privacy & Terms','Your clips and photos are stored only on this device, in the browser storage of this app. Nothing is uploaded anywhere. The camera and microphone are used only to record while the app is open. Clearing Chrome site data or uninstalling the app deletes your clips. Use MEMO for personal use and ask permission before recording other people.');
 $('#prAb').onclick=()=>txt('About Us','MEMO is a daily video journal. Record short clips or photos, find them in a folder for each day, and compile them into one reel.');
-const setMode=m=>{S.mode=m;$('#mPh').classList.toggle('on',m==='photo');$('#mVi').classList.toggle('on',m!=='photo')};
+const setMode=m=>{S.mode=m;$('#mPh').classList.toggle('on',m==='photo');$('#mLv').classList.toggle('on',m==='live');$('#mVi').classList.toggle('on',m!=='photo'&&m!=='live')};
+$('#mLv').onclick=()=>setMode('live');
 $('#mPh').onclick=()=>setMode('photo');$('#mVi').onclick=()=>setMode('video');
 document.querySelectorAll('#fl .fc i').forEach(i=>i.style.filter=FILT[i.parentNode.dataset.f]);
 $('#tm').textContent='0:07';loop();boot();
