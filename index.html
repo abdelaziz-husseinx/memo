@@ -111,6 +111,19 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
 #lgGo{width:240px;height:97px;background:url(btn.webp) center/100% 100% no-repeat;border:0;box-shadow:none;padding:0 0 0 64px;font:800 24px "Trebuchet MS",sans-serif;color:#4b2a12;text-shadow:0 1px 0 #ffe9b8}
 .fs{position:absolute;width:78%;pointer-events:none;z-index:0}.fs.t{top:-4px;left:-10%;transform:scaleY(-1) rotate(-6deg)}.fs.b{bottom:-4px;right:-10%;transform:rotate(-4deg)}
 #lg>:not(.fs){position:relative;z-index:1}
+
+#lg .pin .ui{font-size:22px;padding-right:10px;margin-right:10px;border-right:2px solid #b98a4d77}
+#prN{font-size:26px}
+button.b.fl{justify-self:start;width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(circle at 35% 28%,#8a5632,#4d2c14);color:#ffe9c4;border:2px solid #c78a45;box-shadow:0 4px 0 #3a200e,0 6px 10px #5a341966}
+button.b.fl span{font-size:24px;line-height:1}button.b.fl small{font:700 12px "Trebuchet MS",sans-serif}
+.fold{border:0}.fold span{font:800 15px "Trebuchet MS",sans-serif!important;color:#4b2a12!important;background:#fff3da;border-radius:14px;padding:5px 12px;box-shadow:0 2px 0 #d9a35f}
+.fb svg{width:46px;height:38px}.fi{height:118px}.fb{height:70px}
+#from,#to{flex:1;min-width:0;padding:11px 8px;border-radius:12px;border:1px solid #e0b573;background:#fff6e2;color:#4b2a12;font:700 14px "Trebuchet MS",sans-serif}
+.cmp h3{text-align:center;font-size:22px}
+.chip.fv{flex:none;align-self:center;background:#fbe9c8cc;color:#4b2a12;border:0;border-radius:16px;padding:8px 12px;font-weight:700;box-shadow:none}.chip.fv.on{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500}
+.chip.fc{position:relative}.fc .st{position:absolute;top:-4px;right:-3px;width:20px;height:20px;border-radius:50%;background:#4b2a12;color:#ffd36b;font-size:12px;display:flex;align-items:center;justify-content:center}
+.av:before,.av:after{content:"";position:absolute;top:18px;width:34px;height:12px;border-radius:8px;background:#f5a623;box-shadow:0 30px 0 -2px #f5a623}.av:before{left:-58px;transform:rotate(32deg)}.av:after{right:-58px;transform:rotate(-32deg)}
+.dv{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:26px}.dv i{flex:1;height:3px;background:#7a4a2a88;border-radius:2px}
 #list+.cmp{margin-top:18px}
 .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fold{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px}.fold b{font-size:30px}.fold span{font-family:"Courier New",monospace;color:var(--amber)}.fold small{color:var(--dim)}
 #lg{position:fixed;inset:0;z-index:20;background:var(--body);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}#lg.on{display:flex}#lg input{width:100%;max-width:300px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--lcd);color:var(--ink);font:inherit;text-align:center}#lgE{color:#ff6b5f;min-height:18px}
@@ -118,7 +131,7 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
 </style></head><body>
 <div id="app">
 <section id="camV" class="view on">
- <div class="tbar" id="tb"><button class="tb" id="bRa"><i>▭</i><span id="raT">9:16</span></button><button class="tb" id="bLen"><i>🎞</i><span id="lenT">7s</span></button><button class="tb" id="bFl"><i>⚡</i>Flash</button><button class="tb on" id="bFi"><i>🎨</i>Filters</button><button class="tb" id="bTm"><i>⏱</i>Timer</button><button class="tb on" id="tS"><i>📅</i>Date</button><button class="tb on" id="tH"><i>▢</i>Frame</button><button class="tb on" id="bMc"><i>🎙</i>Mic</button></div>
+ <div class="tbar" id="tb"><button class="tb" id="bRa"><i>▭</i><span id="raT">3:4</span></button><button class="tb" id="bLen"><i>🎞</i><span id="lenT">7s</span></button><button class="tb" id="bFl"><i>⚡</i>Flash</button><button class="tb on" id="bFi"><i>🎨</i>Filters</button><button class="tb" id="bTm"><i>⏱</i>Timer</button><button class="tb on" id="tS"><i>📅</i>Date</button><button class="tb on" id="tH"><i>▢</i>Frame</button><button class="tb on" id="bMc"><i>🎙</i>Mic</button></div>
  <div class="vf" id="vf"><canvas id="cv"></canvas>
   <div class="hud" id="hud"><div class="tl"><span id="dot">●</span><span id="st">STBY</span><span>SP</span></div>
    <div class="tr"><span id="cnt">Today: 0 clips</span><i class="batt"></i></div>
@@ -127,30 +140,29 @@ button.b.p{background:linear-gradient(#ffc24d,#f59a10);color:#2a1500;border-colo
  </div>
  <div class="chips" id="fl"><button class="chip fc on" data-f="clean"><i></i>Clean</button><button class="chip fc" data-f="digicam"><i></i>Digicam</button><button class="chip fc" data-f="handy"><i></i>Handycam</button><button class="chip fc" data-f="ccd"><i></i>CCD</button><button class="chip fc" data-f="kodak"><i></i>Kodak</button><button class="chip fc" data-f="flash"><i></i>Flash</button><button class="chip fc" data-f="night"><i></i>Night</button><button class="chip fc" data-f="fade"><i></i>Faded</button></div>
  <div class="mode"><button id="mPh">📷 Photo</button><button id="mLv">✨ Live</button><button id="mVi" class="on">🎥 Video</button></div>
- <div class="ctl"><button class="b fl" id="flip" aria-label="Flip camera">⟲</button>
+ <div class="ctl"><button class="b fl" id="flip" aria-label="Flip camera"><span>📷</span><small>Flip</small></button>
   <button class="rb" id="rb" aria-label="Record"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="38" fill="none" stroke-width="5"/><circle id="ring" cx="43" cy="43" r="38" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="238.8"/></svg><i></i></button><span></span></div>
 </section>
 <section id="arcV" class="view"><div id="arc"><div class="jh"><b id="hi">Journal</b><button class="pbtn" id="pBtn" aria-label="Profile">👤</button></div>
  <div id="list"></div>
- <div class="cmp"><h3>Create Reel</h3>
-  <div class="row"><input type="date" id="from"><span>to</span><input type="date" id="to"></div>
-  <label class="row"><input type="checkbox" id="all" checked> All clips</label>
+ <div class="cmp"><h3>✨ Create Reel ✨</h3>
+  <div class="row"><select id="from"></select><select id="to"></select></div>
   <button class="b p" id="comp">▶ Compile Reel</button><div id="cs" style="color:var(--dim);font-size:13px">Keep the screen on while compiling.</div></div></div></section>
 <nav><button id="n1" class="on">Camera</button><button id="n2">Journal</button></nav>
 </div>
-<div id="lg"><img class="fs t" src="strip.webp" alt=""><img class="fs b" src="strip.webp" alt=""><img src="logo.png" alt="MEMO"><h2 id="lgT" style="margin:0"></h2><div class="npl"><div class="pin"><input id="lgN" placeholder="Enter your name…" maxlength="30" autocomplete="off"></div></div><input id="lgP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div id="lgE"></div><button id="lgGo">Let’s Go</button><button class="b" id="lgF" style="display:none">Forgot PIN?</button></div>
+<div id="lg"><img class="fs t" src="strip.webp" alt=""><img class="fs b" src="strip.webp" alt=""><img src="logo.png" alt="MEMO"><h2 id="lgT" style="margin:0">Make every moment count</h2><div class="npl"><div class="pin"><span class="ui">👤</span><input id="lgN" placeholder="Enter your name…" maxlength="30" autocomplete="off"></div></div><div id="lgE"></div><button id="lgGo">Let’s Go</button></div>
 <div id="pr"><button class="b" id="prBack">← Back</button>
  <div class="av"><img id="avI" alt=""><span id="avP">👤</span><button id="avC" aria-label="Change photo">📷</button></div><input type="file" id="avF" accept="image/*" hidden>
  <div class="npl"><div class="pin" id="prN"></div></div>
  <div class="idp"><span id="prId"></span><button id="prSh" aria-label="Share">⤴</button></div>
- <div class="set"><i>🎨</i><div><b>App Theme</b><small>Choose your favorite theme</small></div><div class="seg"><button id="thL" class="on">Light</button><button id="thD">Dark</button></div></div>
- <button class="set" id="prPol"><i>🛡</i><div><b>Policies</b><small>Privacy &amp; Terms</small></div><span>›</span></button>
- <button class="set" id="prAb"><i>ℹ️</i><div><b>About Us</b><small>Who We Are</small></div><span>›</span></button></div>
+ <div class="set"><i><svg viewBox="0 0 40 40" width="36" height="36"><path d="M20 4C10 4 3 11 3 20s7 16 16 16c3 0 4-2 3-4s0-4 3-4h5c4 0 7-3 7-7C37 10 29 4 20 4z" fill="#d89a4a" stroke="#7a4a1a" stroke-width="2"/><circle cx="12" cy="17" r="3" fill="#e5322d"/><circle cx="19" cy="11" r="3" fill="#ffd23f"/><circle cx="27" cy="13" r="3" fill="#4caf50"/><circle cx="11" cy="26" r="3" fill="#2196f3"/></svg></i><div><b>App Theme</b><small>Choose your favorite theme</small></div><div class="seg"><button id="thL" class="on">Light</button><button id="thD">Dark</button></div></div>
+ <button class="set" id="prPol"><i><svg viewBox="0 0 40 44" width="34" height="38"><path d="M20 2l16 6v12c0 11-7 19-16 22C11 39 4 31 4 20V8z" fill="#7a4a2a" stroke="#4b2a12" stroke-width="2"/><rect x="13" y="19" width="14" height="11" rx="2" fill="#ffd36b"/><path d="M15 19v-4a5 5 0 0110 0v4" fill="none" stroke="#ffd36b" stroke-width="3"/></svg></i><div><b>Policies</b><small>Privacy &amp; Terms</small></div><span>›</span></button>
+ <button class="set" id="prAb"><i><svg viewBox="0 0 40 40" width="36" height="36"><circle cx="20" cy="20" r="17" fill="#7a4a2a" stroke="#4b2a12" stroke-width="2"/><circle cx="20" cy="12" r="2.6" fill="#fff3da"/><rect x="17.5" y="17" width="5" height="14" rx="2" fill="#fff3da"/></svg></i><div><b>About Us</b><small>Who We Are</small></div><span>›</span></button><div class="dv"><i></i><span>📷</span><i></i></div></div>
 <div id="tx"><div class="card"><h3 id="txT" style="margin-top:0"></h3><p id="txB"></p><button class="b p" id="txX">Close</button></div></div>
 <div id="md"><video id="mv" controls playsinline></video><img id="mi" alt="" style="display:none;max-height:72dvh;max-width:100%;border-radius:8px"><div class="row" id="ma"></div></div>
 <div id="toast"></div>
 <script>
-const $=s=>document.querySelector(s),W=720;let H=1280;const pad=n=>String(n).padStart(2,'0');
+const $=s=>document.querySelector(s),W=720;let H=960;const pad=n=>String(n).padStart(2,'0');
 const S={facing:'environment',f:'clean',dur:7,stamp:true,rec:false,glitch:false,busy:false};
 const cv=$('#cv'),cx=cv.getContext('2d');cv.width=W;cv.height=H;
 const vid=document.createElement('video');vid.playsInline=true;vid.muted=true;
@@ -218,25 +230,63 @@ async function flip(){
 const nz=document.createElement('canvas');nz.width=nz.height=128;
 {const c=nz.getContext('2d'),d=c.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}c.putImageData(d,0,0)}
 const npat=cx.createPattern(nz,'repeat');
-const FILT={digicam:'contrast(1.12) saturate(1.15) sepia(.18) brightness(1.04)',handy:'contrast(.88) saturate(1.5) hue-rotate(-8deg) blur(.6px)',ccd:'contrast(1.2) saturate(1.1) hue-rotate(8deg) brightness(1.02)',clean:'none',kodak:'contrast(1.18) saturate(1.35) sepia(.1) brightness(1.08)',flash:'brightness(1.2) contrast(1.35) saturate(.9)',night:'grayscale(1) contrast(1.4) brightness(1.15) sepia(1) hue-rotate(65deg) saturate(3)',fade:'contrast(.9) saturate(.7) brightness(1.1)'};
+const FL={};[
+['clean','Clean','none'],
+['digicam','Digicam 2004','contrast(1.12) saturate(1.15) sepia(.18) brightness(1.04)','255,170,60,.08',.35],
+['handy','90s Handycam','contrast(.88) saturate(1.5) hue-rotate(-8deg) blur(.6px)','120,150,255,.06',0,.1,.16],
+['ccd','Crisp CCD','contrast(1.2) saturate(1.1) hue-rotate(8deg) brightness(1.02)','40,150,255,.1',.15],
+['kodak','Kodak Warm','contrast(1.18) saturate(1.35) sepia(.1) brightness(1.08)','255,200,80,.1',.25],
+['flash','Flash Snap','brightness(1.2) contrast(1.35) saturate(.9)','',.5,0,0,.28],
+['night','Night Shot','grayscale(1) contrast(1.4) brightness(1.15) sepia(1) hue-rotate(65deg) saturate(3)','',.45,.22,.14],
+['fade','Faded Y2K','contrast(.9) saturate(.7) brightness(1.1)','150,120,200,.1',.2],
+['fjcc','Classic Chrome','contrast(1.2) saturate(.8) sepia(.1) hue-rotate(-5deg)','30,60,90,.06',.3],
+['fjcn','Classic Neg','contrast(1.15) saturate(1.05) sepia(.25) hue-rotate(-10deg) brightness(.98)','200,110,70,.1',.3],
+['fjnn','Nostalgic Neg','contrast(1.05) saturate(1.1) sepia(.3) brightness(1.05)','255,170,90,.12',.25,.06],
+['velv','Velvia Vivid','saturate(1.8) contrast(1.25)','',.2],
+['acros','Acros B&W','grayscale(1) contrast(1.35) brightness(1.02)','',.25,.12],
+['rpos','Positive Film','contrast(1.3) saturate(1.3) brightness(.98)','20,40,80,.06',.3],
+['bleach','Bleach Bypass','contrast(1.4) saturate(.45) brightness(1.02)','',.35,.08],
+['scine','S-Cinetone','contrast(1.05) saturate(1.05) sepia(.12) brightness(1.06)','255,200,170,.07',.15],
+['g7x','G7X Glow','brightness(1.12) saturate(1.1)','255,190,200,.08',0,0,0,.12,.35],
+['cs05','Cyber-shot 2005','contrast(1.1) saturate(1.25) brightness(1.08)','255,230,180,.06',.2,.05,0,.12],
+['portra','Portra 400','contrast(.95) saturate(.95) sepia(.12) brightness(1.08)','255,190,150,.08',.1,.05,0,0,.2],
+['gold','Gold 200','contrast(1.1) saturate(1.25) sepia(.3) brightness(1.05)','255,190,40,.12',.3,.08],
+['ektar','Ektar 100','contrast(1.25) saturate(1.7)','',.2],
+['cine','CineStill 800T','contrast(1.15) saturate(1.1) hue-rotate(-12deg)','40,120,160,.12',.35,.1,0,0,.35,'sepia(1) saturate(6) hue-rotate(-30deg)'],
+['superia','Superia 400','contrast(1.1) saturate(1.2) hue-rotate(12deg)','40,180,140,.09',.25,.08],
+['hp5','Ilford HP5','grayscale(1) contrast(1.25) brightness(.98)','',.3,.28],
+['pola','Polaroid 600','contrast(.88) saturate(.8) sepia(.2) brightness(1.1)','210,190,150,.12',.3,.1],
+['instax','Instax Mini','contrast(1.05) saturate(1.1) brightness(1.12)','255,200,220,.08',0,0,0,.2],
+['ivw','Vivid Warm','saturate(1.45) contrast(1.08) sepia(.1) brightness(1.04)','255,160,60,.08'],
+['idr','Dramatic','contrast(1.35) saturate(.85) brightness(.9)','',.4],
+['idrw','Dramatic Warm','contrast(1.35) saturate(.95) sepia(.2) brightness(.92)','255,150,60,.1',.4],
+['silv','Silvertone','grayscale(1) contrast(1.05) brightness(1.1)','180,190,200,.08',.2],
+['noir','Noir','grayscale(1) contrast(1.6) brightness(.9)','',.45],
+['rich','Rich Contrast','contrast(1.3) saturate(1.1) brightness(.95)','',.25],
+['vibr','Vibrant','saturate(1.6) contrast(1.05) brightness(1.06)'],
+['cpm35','CPM35','contrast(1.2) saturate(1.2) sepia(.15) hue-rotate(-6deg)','255,120,80,.07',.25,.08],
+['dcls','D Classic','contrast(1.2) saturate(1.2) brightness(1.1)','255,220,160,.07',.3,.06,0,.2],
+['fxnr','FXN R','contrast(1.12) saturate(.95) sepia(.18) hue-rotate(8deg)','60,140,110,.08',.25,.06],
+['vsa6','VSCO A6','contrast(.95) saturate(.85) brightness(1.08) sepia(.1)','200,210,190,.08',.1],
+['vsc1','VSCO C1','contrast(1.05) saturate(1.2) brightness(1.1)','255,215,120,.1',.1],
+['vshb','VSCO HB2','contrast(1.2) saturate(.9) hue-rotate(10deg)','60,110,170,.12',.2],
+['clm','Classic M','grayscale(.3) contrast(1.25) saturate(.9) sepia(.15)','',.3,.1],
+['insp','INS P','contrast(.9) saturate(.85) sepia(.18) brightness(1.1)','220,200,170,.14',.3,.1],
+['vhs','Vintage VHS','contrast(.95) saturate(1.4) hue-rotate(-6deg) blur(.8px)','100,120,255,.08',.2,.18,.22],
+['paris','Paris','contrast(.95) saturate(.9) brightness(1.1)','255,220,230,.08',.1],
+['tokyo','Tokyo','contrast(1.1) saturate(1.2) hue-rotate(10deg)','80,120,255,.08',.2]
+].forEach(a=>FL[a[0]]={n:a[1],f:a[2],t:a[3],v:a[4],g:a[5],s:a[6],h:a[7],b:a[8],bf:a[9]});
+function scan(a){cx.fillStyle='rgba(0,0,0,'+a+')';for(let y=0;y<H;y+=4)cx.fillRect(0,y,W,1.5)}
+function glow(a){const g=cx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,H*.55);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
 function grain(a){cx.save();cx.globalAlpha=a;cx.globalCompositeOperation='overlay';cx.translate(Math.random()*128,Math.random()*128);cx.fillStyle=npat;cx.fillRect(-128,-128,W+128,H+128);cx.restore()}
 function vig(a){const g=cx.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,H*.68);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,'+a+')');cx.fillStyle=g;cx.fillRect(0,0,W,H)}
 function tint(c){cx.fillStyle=c;cx.fillRect(0,0,W,H)}
 function drawCam(){
- const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(W/vw,H/vh),dw=vw*s,dh=vh*s;
- cx.save();cx.filter=FILT[S.f];
- if(S.facing==='user'){cx.translate(W,0);cx.scale(-1,1)}
- cx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);cx.restore();
- cx.save();
- if(S.f==='digicam'){tint('rgba(255,170,60,.08)');vig(.35)}
- if(S.f==='handy'){tint('rgba(120,150,255,.06)');cx.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=4)cx.fillRect(0,y,W,1.5);
-  cx.globalAlpha=.1;cx.globalCompositeOperation='overlay';cx.translate(Math.random()*128,Math.random()*128);cx.fillStyle=npat;cx.fillRect(-128,-128,W+128,H+128)}
- if(S.f==='ccd'){tint('rgba(40,150,255,.10)');vig(.15)}
- if(S.f==='kodak'){tint('rgba(255,200,80,.10)');vig(.25)}
- if(S.f==='flash'){const g=cx.createRadialGradient(W/2,H*.45,10,W/2,H*.45,H*.55);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H);vig(.5)}
- if(S.f==='night'){cx.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<H;y+=3)cx.fillRect(0,y,W,1);grain(.22);vig(.45)}
- if(S.f==='fade'){tint('rgba(150,120,200,.10)');tint('rgba(255,255,255,.06)');vig(.2)}
- cx.restore()}
+ const vw=vid.videoWidth,vh=vid.videoHeight,k=Math.max(W/vw,H/vh),dw=vw*k,dh=vh*k,o=FL[S.f]||FL.clean;
+ const put=f=>{cx.save();cx.filter=f;if(S.facing==='user'){cx.translate(W,0);cx.scale(-1,1)}cx.drawImage(vid,(W-dw)/2,(H-dh)/2,dw,dh);cx.restore()};
+ put(o.f);
+ if(o.b){cx.save();cx.globalCompositeOperation='screen';cx.globalAlpha=o.b;put('blur(14px) brightness(1.35) '+(o.bf||''));cx.restore()}
+ cx.save();if(o.t)tint('rgba('+o.t+')');if(o.h)glow(o.h);if(o.v)vig(o.v);if(o.s)scan(o.s);if(o.g)grain(o.g);cx.restore()}
 function drawGlitch(){
  cx.fillStyle='#000';cx.fillRect(0,0,W,H);cx.globalAlpha=.5;cx.drawImage(nz,0,0,W,H);cx.globalAlpha=1;
  for(let i=0;i<9;i++){cx.fillStyle=['#ff2a6d','#05d9e8','#fff'][i%3];cx.globalAlpha=.25+Math.random()*.3;cx.fillRect(0,Math.random()*H,W,4+Math.random()*30)}
@@ -279,15 +329,17 @@ async function finish(){
 /* archive */
 const ext=b=>b.type.includes('jpeg')?'jpg':b.type.includes('mp4')?'mp4':'webm';
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function fillRange(ks){const F=$('#from'),T=$('#to'),pf=F.value,pt=T.value,o=(t,v)=>ks.map(k=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+t+nice(k)+'</option>').join('');F.innerHTML=o('From: ',ks.includes(pf)?pf:ks[0]);T.innerHTML=o('To: ',ks.includes(pt)?pt:ks[ks.length-1])}
 let curDay=null;
 const plural=n=>n+' clip'+(n===1?'':'s');
 async function renderArc(){
  cache=(await allClips()).sort((a,b)=>b.timestamp-a.timestamp);const g={};cache.forEach(c=>(g[c.dateKey]=g[c.dateKey]||[]).push(c));
  if(curDay&&!g[curDay])curDay=null;
+ fillRange(Object.keys(g).sort());
  if(curDay){const l=g[curDay].slice().reverse();
   $('#list').innerHTML=`<div class="day"><button class="b" id="back">‹ All folders</button><h4 style="margin-top:10px"><span>${nice(curDay)}</span><span>${plural(l.length)}</span></h4><div class="grid">${l.map(c=>`<button class="th" data-id="${c.id}"><img src="${c.thumb}" alt=""><span>${c.kind==='photo'?'📷':c.kind==='live'?'LIVE':c.duration+'s'}</span></button>`).join('')}</div></div>`;return}
  const keys=Object.keys(g).sort().reverse();
- $('#list').innerHTML=keys.length?`<div class="fgrid">${keys.map(k=>`<button class="fold" data-day="${k}"><div class="fi"><img src="${g[k][0].thumb}" alt=""><div class="fb">🖼</div></div><span>📅 ${nice(k)}</span><small>${plural(g[k].length)}</small></button>`).join('')}</div>`:'<div class="empty">No clips yet. Record on the Camera tab and each day gets its own folder.</div>'}
+ $('#list').innerHTML=keys.length?`<div class="fgrid">${keys.map(k=>`<button class="fold" data-day="${k}"><div class="fi"><img src="${g[k][0].thumb}" alt=""><div class="fb"><svg viewBox="0 0 40 32"><rect x="2" y="2" width="36" height="28" rx="5" fill="none" stroke="#7a4a1a" stroke-width="3"/><path d="M6 26l9-10 6 7 5-5 8 8z" fill="#7a4a1a"/><circle cx="27" cy="11" r="3.5" fill="#7a4a1a"/></svg></div></div><span>📅 ${nice(k)}</span><small>${plural(g[k].length)}</small></button>`).join('')}</div>`:'<div class="empty">No clips yet. Record on the Camera tab and each day gets its own folder.</div>'}
 function openClip(id){
  const c=cache.find(x=>x.id===id);if(!c)return;const u=URL.createObjectURL(c.blob),v=$('#mv'),ph=c.kind==='photo';$('#mi').style.display=ph?'':'none';v.style.display=ph?'none':'';if(ph)$('#mi').src=u;else{v.loop=c.kind==='live';v.src=u;v.play().catch(()=>{})}
  $('#ma').innerHTML='<button class="b p" id="mdl">Download</button><button class="b" id="mdel">Delete</button><button class="b" id="mx">Close</button>';$('#md').classList.add('on');
@@ -296,7 +348,7 @@ function openClip(id){
  $('#mdel').onclick=async()=>{if(confirm('Delete this clip?')){await delClip(id);close();renderArc();refreshCount()}}}
 /* compile */
 async function compile(){
- const f=$('#from').value,t=$('#to').value,all=$('#all').checked,btn=$('#comp'),cs=$('#cs');
+ const f=$('#from').value,t=$('#to').value,all=!f&&!t,btn=$('#comp'),cs=$('#cs');
  const cl=(await allClips()).sort((a,b)=>a.timestamp-b.timestamp).filter(c=>c.kind!=='photo'&&(all||((!f||c.dateKey>=f)&&(!t||c.dateKey<=t))));
  if(!cl.length)return toast('No clips in that range');
  btn.disabled=true;
@@ -322,9 +374,9 @@ async function compile(){
  cs.textContent=`Reel ready: ${cl.length} clips.`;btn.disabled=false}
 /* UI wiring */
 const sel=(box,attr,fn)=>$(box).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$(box).querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset[attr])});
-sel('#fl','f',v=>S.f=v);
+
 $('#tS').onclick=e=>{S.stamp=!S.stamp;e.currentTarget.classList.toggle('on',S.stamp)};
-const RA=[['9:16',1280],['3:4',960],['1:1',720]];let ri=0;
+const RA=[['9:16',1280],['3:4',960],['1:1',720]];let ri=1;
 $('#bRa').onclick=()=>{if(S.rec||S.busy)return;ri=(ri+1)%3;H=RA[ri][1];cv.height=H;frz.height=H;$('#raT').textContent=RA[ri][0]};
 $('#bLen').onclick=()=>{if(S.rec)return;S.dur=S.dur===5?7:S.dur===7?8:5;$('#lenT').textContent=S.dur+'s';$('#tm').textContent='0:'+pad(S.dur)};
 $('#bFi').onclick=e=>{const h=$('#fl').style.display==='none';$('#fl').style.display=h?'':'none';e.currentTarget.classList.toggle('on',h)};
@@ -333,7 +385,7 @@ $('#bMc').onclick=e=>{if(!aStream)return toast('Microphone not available');const
 $('#bFl').onclick=async e=>{const b=e.currentTarget,t=vStream&&vStream.getVideoTracks()[0],on=!b.classList.contains('on');try{await t.applyConstraints({advanced:[{torch:on}]});b.classList.toggle('on',on)}catch(_){toast('Flash is not available on this camera')}};
 $('#tH').onclick=e=>{const off=$('#hud').classList.toggle('off');e.currentTarget.classList.toggle('on',!off)};
 $('#rb').onclick=toggleRec;$('#flip').onclick=flip;$('#retry').onclick=initCam;$('#comp').onclick=compile;
-$('#all').onchange=e=>{$('#from').disabled=$('#to').disabled=e.target.checked};$('#from').disabled=$('#to').disabled=true;
+
 $('#list').addEventListener('click',e=>{const t=e.target.closest('.th'),f=e.target.closest('.fold');if(t)return openClip(t.dataset.id);if(f){curDay=f.dataset.day;renderArc();return}if(e.target.closest('#back')){curDay=null;renderArc()}});
 function tab(n){$('#camV').classList.toggle('on',n===1);$('#arcV').classList.toggle('on',n===2);$('#n1').classList.toggle('on',n===1);$('#n2').classList.toggle('on',n===2);if(n===2)renderArc()}
 $('#n1').onclick=()=>tab(1);$('#n2').onclick=()=>tab(2);
@@ -341,23 +393,16 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(!S.rec&&vStream){vStream.getTracks().forEach(t=>t.stop());vStream=null;S.off=true}return}
  if(S.off&&ready){S.off=false;openVideo().catch(()=>{ready=false;initCam()})}
  else if(!ready&&$('#err').classList.contains('on')&&$('#retry').style.display!=='none')initCam()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{try{if(!localStorage.getItem('cr_off')){localStorage.setItem('cr_off','1');toast('Ready to work offline')}}catch(_){}}).catch(()=>{});
 const PK='cr_profile',prof=()=>{try{return JSON.parse(localStorage.getItem(PK))}catch(e){return null}};
-async function sha(t){if(!window.crypto||!crypto.subtle)return t;const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('chefsreel:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function boot(){
- const p=prof(),lg=$('#lg'),e=$('#lgE');
- const enter=()=>{lg.classList.remove('on');initCam()};
- if(p&&!p.pin)return enter();
- lg.classList.add('on');$('#lgT').textContent=p?'Welcome back, '+p.name:'Make every moment count';
- $('#lgN').value=p?p.name:'';$('#lgN').readOnly=!!p;$('#lgF').style.display=p?'':'none';
- $('#lgP').placeholder=p?'PIN':'PIN, 4 to 6 digits (optional)';$('#lgGo').textContent=p?'Unlock':'Let’s Go';
- $('#lgGo').onclick=async()=>{e.textContent='';const pin=$('#lgP').value.trim();
-  if(p){if(await sha(pin)!==p.pin)return e.textContent='Wrong PIN';return enter()}
-  const name=$('#lgN').value.trim();if(!name)return e.textContent='Enter your name';
-  if(pin&&!/^\d{4,6}$/.test(pin))return e.textContent='PIN must be 4 to 6 digits';
-  try{localStorage.setItem(PK,JSON.stringify({name,pin:pin?await sha(pin):''}))}catch(_){}
-  if(!prof())return e.textContent='Could not save the profile on this browser';enter()};
- $('#lgF').onclick=()=>{if(confirm('Remove the PIN lock? Your clips stay on this phone.')){const q=prof();q.pin='';localStorage.setItem(PK,JSON.stringify(q));enter()}}}
+ const lg=$('#lg'),e=$('#lgE');
+ const enter=()=>{lg.classList.remove('on');refreshProf();initCam()};
+ if(prof())return enter();
+ lg.classList.add('on');
+ $('#lgGo').onclick=()=>{const name=$('#lgN').value.trim();if(!name)return e.textContent='Enter your name';
+  try{localStorage.setItem(PK,JSON.stringify({name}))}catch(_){}
+  if(!prof())return e.textContent='Could not save the profile on this browser';enter()}}
 function refreshProf(){const p=prof();if(!p)return;
  if(!p.id){p.id=String(Math.floor(1e6+Math.random()*9e6));try{localStorage.setItem(PK,JSON.stringify(p))}catch(_){}}
  $('#prN').textContent=p.name;$('#prId').textContent='ID: #'+p.id;$('#avI').src=p.photo||'';$('#avI').style.display=p.photo?'':'none';$('#avP').style.display=p.photo?'none':''}
@@ -373,6 +418,13 @@ $('#prAb').onclick=()=>txt('About Us','MEMO is a daily video journal. Record sho
 const setMode=m=>{S.mode=m;$('#mPh').classList.toggle('on',m==='photo');$('#mLv').classList.toggle('on',m==='live');$('#mVi').classList.toggle('on',m!=='photo'&&m!=='live')};
 $('#mLv').onclick=()=>setMode('live');
 $('#mPh').onclick=()=>setMode('photo');$('#mVi').onclick=()=>setMode('video');
-document.querySelectorAll('#fl .fc i').forEach(i=>i.style.filter=FILT[i.parentNode.dataset.f]);
+let favs=[],favOnly=false;try{favs=JSON.parse(localStorage.getItem('cr_fav'))||[]}catch(_){}
+function drawChips(){const l=Object.entries(FL).filter(([k])=>!favOnly||favs.includes(k));
+ $('#fl').innerHTML='<button class="chip fv'+(favOnly?' on':'')+'" id="fvB">★ Favorites</button>'+(l.length?'':'<span style="color:#fbe9c8;align-self:center;padding:0 10px">Tap ☆ on a filter to save it here</span>')+l.map(([k,o])=>'<button class="chip fc'+(k===S.f?' on':'')+'" data-f="'+k+'"><i style="filter:'+o.f+'"></i>'+o.n+'<b class="st" data-s="'+k+'">'+(favs.includes(k)?'★':'☆')+'</b></button>').join('')}
+$('#fl').addEventListener('click',e=>{
+ const st=e.target.closest('.st');if(st){const k=st.dataset.s;favs=favs.includes(k)?favs.filter(x=>x!==k):favs.concat(k);try{localStorage.setItem('cr_fav',JSON.stringify(favs))}catch(_){}drawChips();return}
+ if(e.target.closest('#fvB')){favOnly=!favOnly;drawChips();return}
+ const b=e.target.closest('.fc');if(b){S.f=b.dataset.f;$('#fl').querySelectorAll('.fc').forEach(x=>x.classList.toggle('on',x===b))}});
+drawChips();
 $('#tm').textContent='0:07';loop();boot();
 </script></body></html>
